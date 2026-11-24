@@ -25,7 +25,7 @@ def next_greater(arr):
     
     for i in range(n):
         # Non-strict NGE: remove elements < arr[i]
-        # Strict NGE: change < to <=
+        # Non-Strict NGE: change < to <=
         while stack and arr[stack[-1]] < arr[i]:
             index = stack.pop()
             result[index] = arr[i]                    # change here to get the indices
@@ -64,7 +64,7 @@ def next_smaller(arr):
 
     for i in range(n):
         # Non-strict NSE: remove elements > arr[i]
-        # Strict NSE: change > to >=
+        # Non-Strict NSE: change > to >=
         while stack and arr[stack[-1]] > arr[i]:
             index = stack.pop()
             result[index] = arr[i]                      # Use 'i' for indices instead of value
