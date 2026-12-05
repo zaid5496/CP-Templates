@@ -3,11 +3,6 @@ class DSU:
         """Initialize DSU with n elements."""
         self.parent = list(range(n))  # Each element is its own parent initially
         self.size = [1] * n          # Size of each set is initially 1
-
-    def make(self, v):
-        """Initialize element v as its own set."""
-        self.parent[v] = v
-        self.size[v] = 1
     
     def get_size(self, v):
         """Get the size of the set containing element v."""
