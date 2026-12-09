@@ -37,6 +37,14 @@ class LCA:
     def build(self, root=1):
         self.dfs(root)
 
+    def kth_ancestor(self, v, k):
+        for j in range(self.LOG):
+            if (k >> j) & 1:
+                v = self.ancestor[v][j]
+                if v == -1:
+                    return -1
+        return v
+
     def lca(self, a, b):
         if self.depth[a] < self.depth[b]:
             a, b = b, a
@@ -69,6 +77,9 @@ for i in range(n-1):
     tree.add_edge(u, v)
     
 tree.build(1)
+print(lca.kth_ancestor(8, 2))  # 2nd ancestor of node 8
+print(lca.kth_ancestor(8, 3))  # 3rd ancestor of node 8
+
 '''''
 
 
@@ -118,6 +129,14 @@ class LCA:
     def build(self, root=1):
         self.dfs(root)
 
+    def kth_ancestor(self, v, k):
+        for j in range(self.LOG):
+            if (k >> j) & 1:
+                v = self.ancestor[v][j]
+                if v == -1:
+                    return -1
+        return v
+        
     def lca(self, a, b):
         if self.level[a] < self.level[b]:
             a, b = b, a
